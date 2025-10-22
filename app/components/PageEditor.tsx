@@ -9,8 +9,8 @@ export default function PageEditor({ pageId, text, onTextChange, selectedFont }:
     const lines = Array.from({ length: 38 }, (_, i) => (
         <div
             key={i}
-            className="absolute w-full border-t border-gray-300"
-            style={{ top: `${20 + i * 29}px`, left: '20px', right: '20px' }}
+            className="absolute border-t border-gray-300"
+            style={{ top: `${20 + i * 29}px`, left: '20px', width: 'calc(100% - 40px)' }}
         />
     ));
 
