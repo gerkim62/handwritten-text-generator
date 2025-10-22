@@ -27,10 +27,6 @@ export default function PageEditor({ pageId, text, onTextChange, selectedFont }:
             }}
         >
             {lines}
-            <div
-                className="absolute border-r border-gray-300"
-                style={{ top: '20px', bottom: '20px', right: '20px' }}
-            />
             <h2 style={{ fontSize: '1.25rem', marginBottom: '8px', color: '#000000', position: 'relative', zIndex: 1 }}>Page {pageId}</h2>
             <textarea
                 value={text}
