@@ -27,7 +27,7 @@ export default function PageEditor({ pageId, text, onTextChange, selectedFont }:
             }}
         >
             {lines}
-            <h2 style={{ fontSize: '1.25rem', marginBottom: '8px', color: '#000000', position: 'relative', zIndex: 1 }}>Page {pageId}</h2>
+            <h2 style={{ fontSize: '1.25rem', marginBottom: '8px', color: 'transparent', position: 'relative', zIndex: 1 }}>Page {pageId}</h2>
             <textarea
                 value={text}
                 onChange={(e) => onTextChange(e.target.value)}
