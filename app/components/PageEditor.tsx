@@ -22,10 +22,13 @@ export default function PageEditor({ pageId, text, onTextChange, selectedFont }:
                 width: '794px',
                 height: '1123px',
                 backgroundColor: '#fafafa',
+                backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(0,0,0,0.03) 1px, transparent 0)',
+                backgroundSize: '20px 20px',
                 padding: '20px',
                 boxShadow: '0 10px 30px rgba(0,0,0,0.3), inset 0 0 50px rgba(0,0,0,0.05)',
                 transform: 'rotate(0.2deg)',
-                transformOrigin: 'center'
+                transformOrigin: 'center',
+                borderRadius: '5px'
             }}
         >
             {lines}
