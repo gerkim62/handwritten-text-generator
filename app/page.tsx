@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import html2canvas from 'html2canvas';
+import domtoimage from 'dom-to-image';
 import jsPDF from 'jspdf';
 import FontSelector from './components/FontSelector';
 import PageList from './components/PageList';
@@ -37,20 +37,18 @@ export default function Home() {
 
   const exportToPDF = async () => {
     const pdf = new jsPDF();
+    const originalPage = currentPage;
     for (let i = 0; i < pages.length; i++) {
+      setCurrentPage(i);
+      await new Promise(resolve => setTimeout(resolve, 200)); // wait for render
       const pageElement = document.getElementById(`page-${i}`);
       if (pageElement) {
-        const canvas = await html2canvas(pageElement, {
-          allowTaint: true,
-          useCORS: true,
-          scale: 1,
-          backgroundColor: '#ffffff'
-        });
-        const imgData = canvas.toDataURL('image/png');
+        const imgData = await domtoimage.toPng(pageElement);
         if (i > 0) pdf.addPage();
-        pdf.addImage(imgData, 'PNG', 0, 0, 210, 297); // A4 size
+        pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
       }
     }
+    setCurrentPage(originalPage);
     pdf.save('handwritten-text.pdf');
   };
 

@@ -6,31 +6,35 @@ interface PageEditorProps {
 }
 
 export default function PageEditor({ pageId, text, onTextChange, selectedFont }: PageEditorProps) {
+    const lines = Array.from({ length: 38 }, (_, i) => (
+        <div
+            key={i}
+            className="absolute w-full border-t border-gray-300"
+            style={{ top: `${20 + i * 29}px`, left: '20px', right: '20px' }}
+        />
+    ));
+
     return (
         <div
             id={`page-${pageId - 1}`}
             style={{
-                border: 'none',
-                padding: '20px',
+                position: 'relative',
                 width: '794px',
                 height: '1123px',
                 backgroundColor: '#ffffff',
-                backgroundImage: `
-                    linear-gradient(90deg, transparent 98%, #e5e7eb 98%, #e5e7eb 100%),
-                    repeating-linear-gradient(0deg, transparent, transparent 28px, #e5e7eb 28px, #e5e7eb 29px)
-                `,
-                backgroundSize: '100% 100%, 100% 29px',
-                backgroundPosition: '0 0, 0 0',
-                lineHeight: '29px',
+                padding: '20px',
                 boxShadow: '0 0 10px rgba(0,0,0,0.1)'
             }}
         >
-            <h2 style={{ fontSize: '1.25rem', marginBottom: '8px', color: '#000000' }}>Page {pageId}</h2>
+            {lines}
+            <h2 style={{ fontSize: '1.25rem', marginBottom: '8px', color: '#000000', position: 'relative', zIndex: 1 }}>Page {pageId}</h2>
             <textarea
                 value={text}
                 onChange={(e) => onTextChange(e.target.value)}
                 placeholder="Write your text here..."
                 style={{
+                    position: 'relative',
+                    zIndex: 1,
                     width: '100%',
                     height: 'calc(100% - 40px)',
                     padding: '8px',
