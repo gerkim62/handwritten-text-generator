@@ -21,9 +21,11 @@ export default function PageEditor({ pageId, text, onTextChange, selectedFont }:
                 position: 'relative',
                 width: '794px',
                 height: '1123px',
-                backgroundColor: '#ffffff',
+                backgroundColor: '#fafafa',
                 padding: '20px',
-                boxShadow: '0 0 10px rgba(0,0,0,0.1)'
+                boxShadow: '0 10px 30px rgba(0,0,0,0.3), inset 0 0 50px rgba(0,0,0,0.05)',
+                transform: 'rotate(0.2deg)',
+                transformOrigin: 'center'
             }}
         >
             {lines}
