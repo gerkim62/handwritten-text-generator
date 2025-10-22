@@ -55,7 +55,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Ribbon */}
-      <div className="bg-gray-800 text-white p-2 shadow-lg">
+      <div className="bg-gray-800 text-white p-2 shadow-lg sticky top-0 z-10">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-2">
           <h1 className="text-sm font-bold text-white">Handwritten Text Generator</h1>
           <FontSelector selectedFont={selectedFont} onFontChange={setSelectedFont} />
